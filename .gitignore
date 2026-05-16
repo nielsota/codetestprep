@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Notebook data outputs
+data/
+.ipynb_checkpoints/
+
+# nbconvert verification artifacts
+_exec.ipynb
+
+# Instructor/solution notebooks (keep exercise versions, gitignore solutions)
+notebooks/perso/

@@ -1,0 +1,110 @@
+# Cursor IDE Rules & Best Practices
+
+This file defines the rules and best practices for AI assistance in this project when using Cursor IDE.
+
+## Package Management
+
+**IMPORTANT**: This project uses `uv` as the package manager, not pip or poetry.
+
+- Use `uv add <package>` to install packages
+- Use `uv pip compile` for requirements management
+- Use `uv run` to execute scripts in the virtual environment
+- All dependency management should be done through `uv`
+
+
+## Pre-commit
+
+This project uses pre-commit hooks to check for errors and code qulaity standards before commit.
+
+- Use `uv run pre-commit`
+
+This ensures:
+- Consistent command execution via pre-commit
+- Proper virtual environment activation
+- Correct flags and configurations are applied
+- All quality checks run through pre-commit hooks
+
+## Python Standards
+
+### Style & Formatting
+- Follow PEP 8 style guidelines
+- Use `ruff` for linting and formatting
+- Maximum line length: 88 characters
+- Use 4 spaces for indentation (never tabs)
+
+### Type Hints
+- Add type hints to ALL function signatures
+- Use modern Python 3.13+ typing features
+- Type hint return values, including `None`
+
+### Documentation
+- Add docstrings to all public functions, classes, and modules
+- Use Google-style docstrings
+- Include: description, Args, Returns, Raises
+
+## Testing Standards
+
+### Test-Driven Development
+- Write tests BEFORE implementation
+- Tests should be in `tests/` directory
+- Use `pytest` as the testing framework
+- Aim for >80% code coverage
+
+## Documentation-First Approach
+
+Before implementing features:
+1. Document the problem in `artifacts/tickets/[TICKET-ID]/design.md`
+2. Create architecture decisions in `artifacts/architecture/`
+3. Plan implementation in `artifacts/tickets/[TICKET-ID]/research/`
+
+## AI-Friendly Patterns
+
+- Maintain clear `AGENT.md` and `Claude.md` files
+- Write code that clearly expresses intent
+- Use descriptive variable and function names
+- Follow patterns from `docs/prompt-playbook.md`
+
+## Code Review Standards
+
+Before committing code, verify:
+- [ ] All pre-commit hooks pass (`make check`)
+- [ ] All tests pass (`make test`)
+- [ ] Code coverage is maintained (`make test-cov`)
+- [ ] Documentation is updated
+
+**Quick pre-commit check:**
+```bash
+make check && make test
+```
+
+Note: `make check` runs all pre-commit hooks including:
+- Ruff linting and formatting
+- Notebook linting and formatting
+- File quality checks (trailing whitespace, EOF, YAML, TOML)
+- nbstripout (strips notebook outputs)
+
+## Project Structure
+
+Maintain this directory structure:
+```
+.
+├── .github/              # CI/CD and GitHub automation
+├── .claude/              # Claude Code commands and rules
+├── .cursor/              # Cursor IDE configuration
+├── artifacts/            # Design and planning artifacts
+├── docs/                 # Project documentation
+├── instructions/         # Best practice guidelines
+├── genx_enablement/      # Main Python package
+├── tests/                # Test files
+├── AGENT.md              # Agent-specific instructions
+├── Claude.md             # Project context for Claude
+├── Makefile              # Task runner commands
+├── pyproject.toml        # Project config & dependencies
+└── README.md             # Main project documentation
+```
+
+---
+
+For more detailed guidelines, refer to:
+- `.claude/rules.md` for comprehensive rules
+- `instructions/best-practices-*.md` for specific topics
